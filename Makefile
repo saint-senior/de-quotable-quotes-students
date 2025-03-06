@@ -22,8 +22,7 @@ create-environment:
 	)
 	@echo ">>> Setting up VirtualEnv."
 	( \
-	    $(PIP) install -q virtualenv virtualenvwrapper; \
-	    virtualenv venv --python=$(PYTHON_INTERPRETER); \
+	    $(PYTHON_INTERPRETER) -m venv venv; \
 	)
 
 # Define utility variable to help calling Python from the virtual environment
@@ -52,7 +51,7 @@ black:
 
 ## Install coverage
 coverage:
-	$(call execute_in_env, $(PIP) install coverage)
+	$(call execute_in_env, $(PIP) install pytest-cov)
 
 ## Set up dev requirements (bandit, black & coverage)
 dev-setup: bandit black coverage
