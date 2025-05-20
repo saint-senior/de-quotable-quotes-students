@@ -1,5 +1,6 @@
 import random
 from data.quotes import quote_list
+import boto3
 
 
 def get_quote():
@@ -39,5 +40,14 @@ def get_parameter(ssm_client, parameter_name, **kwargs):
       message.
 
     """
-    # implement me
-    pass
+    try:
+        response = ssm_client.get_parameter(
+          Name=parameter_name,
+          WithDecryption=True)
+        return response["Parameter"]["Value"]
+    except Exception as e:
+        formatted = {"status_message": "Failure"}
+        return (formatted)
+    
+
+
