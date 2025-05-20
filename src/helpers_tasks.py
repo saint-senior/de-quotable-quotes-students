@@ -46,6 +46,7 @@ def get_parameter(ssm_client, parameter_name, **kwargs):
           WithDecryption=True)
         return response["Parameter"]["Value"]
     except Exception as e:
+        # print(e)
         formatted = {"status_message": "Failure"}
         return (formatted)
     

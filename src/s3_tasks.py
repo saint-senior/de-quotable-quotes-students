@@ -1,7 +1,7 @@
 from boto3 import client
 from src.helpers_tasks import get_parameter
 
-PARAMETER_NAME = "/temp/sprint/s3/bucket_name"
+PARAMETER_NAME = "/temp/sprint/s3/tfstate-bucket-quotable-quotes"
 
 
 def write_file_to_s3(s3_client, path_to_file, bucket_name, object_key, **kwargs):
@@ -22,7 +22,15 @@ def write_file_to_s3(s3_client, path_to_file, bucket_name, object_key, **kwargs)
 
     """
     # implement me
-    pass
+    try:
+      with open(path_to_file, 'rb') as data:
+        print(data)
+        s3_client.upload_fileobj(data, bucket_name, object_key)
+      return "success"
+    except Exception as e:
+      print(e)
+      return "failure"
+       
 
 
 def read_file_from_s3(s3_client, bucket_name, object_key, destination, **kwargs):
@@ -42,7 +50,13 @@ def read_file_from_s3(s3_client, bucket_name, object_key, destination, **kwargs)
 
     """
     # implement me
-    pass
+    try:
+      with open(destination, 'wb') as data:
+        s3_client.download_fileobj(bucket_name, object_key, data)
+      return "success"
+    except Exception as e:
+      print("error: ", e)
+      return "failure"
 
 
 if __name__ == "__main__":
