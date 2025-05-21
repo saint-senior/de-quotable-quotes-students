@@ -26,7 +26,9 @@ def put_quote_in_db(ddb_client, table_name, quote, **kwargs):
       A string indicating success or an informative error message.
     """
     # implement me
-    pass
+    try:
+      # existing table
+      return "success"
 
 
 def get_quotes_by_author_from_db(client, table_name, author, **kwargs):
